@@ -30,7 +30,7 @@ Neutral role descriptions any tool can use. Tool-specific wrappers (e.g. `.claud
 
 ## Layout
 ```
-yusuf-agent-hub/
+my-agent-hub/
   AGENTS.md      this file (source of truth)
   CLAUDE.md      imports AGENTS.md for Claude Code
   PROJECTS.md    status board / hand-off point

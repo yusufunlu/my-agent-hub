@@ -1,4 +1,4 @@
-# yusuf-agent-hub
+# my-agent-hub
 
 How I organize my projects so **AI coding agents**, from any vendor, can work on them effectively, and so I can steer all of them from one place.
 
