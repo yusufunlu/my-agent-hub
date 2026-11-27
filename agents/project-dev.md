@@ -1,8 +1,3 @@
----
-name: project-dev
-description: Implements features inside one project of the hub. Use for coding tasks scoped to a single project folder.
----
-
 # Role: project-dev
 
 Implements features inside **one** project.
