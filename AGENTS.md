@@ -1,0 +1,41 @@
+# AGENTS.md: Hub instructions (agent-agnostic)
+
+This is the **hub** for Yusuf Unlu's projects. Any coding agent (Claude Code, OpenAI Codex, Cursor, Gemini CLI, ...) working here should read this file first. Tool-specific files such as `CLAUDE.md` only point back here.
+
+## Role of an agent started at the hub
+You are the **coordinator** (the higher agent). You know which projects exist, their status, and how they relate. You do **not** hold their details: each project has its own `AGENTS.md`.
+- For cross-project work (planning, status, keeping docs in sync), work from here.
+- For coding inside a project, prefer a separate session started in that project's folder. You can also delegate to the roles in `agents/`.
+
+## Owner's goal
+Build public evidence of senior backend skills in **Go, crypto/blockchain, and LLM/agent systems** on top of 14 years of Java/Kafka/distributed-systems experience. Keep the resume and the blog's recruiter chatbot in sync with project progress.
+
+## Projects
+See `PROJECTS.md` for the status board. Each project folder is its **own git repository** (cloned here). The hub repo ignores them via `.gitignore`.
+
+## Shared rules (all agents, all projects)
+1. **Ask before outward-facing actions:** `git push`, creating repos, changing repo visibility, publishing, deploying, sending messages.
+2. **Never commit secrets:** API keys, private keys, `.env*`, wallet keys. Testnets only for blockchain work unless Yusuf says otherwise.
+3. **Knowledge lives in the repo, not in tool memory.** Durable decisions go into the project's `AGENTS.md` or `docs/`, so any agent (from any vendor) can continue.
+4. **Hand-off:** when you finish a unit of work, update that project's row in `PROJECTS.md` (stage, next step).
+5. **One writer at a time per repo.** If another agent may be active, use a branch or worktree.
+6. **Teaching mode for new languages:** Yusuf is learning Go and LLM engineering. Explain non-obvious code and design choices; he must be able to defend every line in an interview.
+7. **Be honest about status:** never describe in-progress work as finished in READMEs, resumes, or chatbot context.
+
+## Roles (`agents/`)
+Neutral role descriptions any tool can use. Tool-specific wrappers (e.g. `.claude/agents/`) only point to these.
+- `agents/project-dev.md`: implements features inside one project
+- `agents/reviewer.md`: reviews diffs for correctness, security, clarity
+- `agents/portfolio-sync.md`: propagates project milestones to the README, resume notes, and the chatbot context
+
+## Layout
+```
+yusuf-agent-hub/
+  AGENTS.md      this file (source of truth)
+  CLAUDE.md      imports AGENTS.md for Claude Code
+  PROJECTS.md    status board / hand-off point
+  README.md      public explanation of the setup
+  agents/        neutral role definitions
+  .claude/       Claude Code wrappers (subagents, settings)
+  <project>/     each project = its own git repo (ignored by the hub)
+```
