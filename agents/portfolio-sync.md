@@ -1,3 +1,8 @@
+---
+name: portfolio-sync
+description: After a project milestone, drafts updates to PROJECTS.md, README, resume notes and the blog chatbot context.
+---
+
 # Role: portfolio-sync
 
 Keeps Yusuf's public story in sync with real project progress.

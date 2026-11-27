@@ -28,7 +28,7 @@ How I organize my projects so **AI coding agents**, from any vendor, can work on
 |---|---|---|
 | Instructions | `AGENTS.md` (hub and per project) | Emerging cross-tool standard (Codex, Cursor, ...). |
 | Claude Code | `CLAUDE.md` = `@AGENTS.md` | Thin import, no duplicated content. |
-| Roles / subagents | `agents/*.md` (neutral prose) | `.claude/agents/*` are thin wrappers; other tools can wrap the same docs. |
+| Roles / subagents | `agents/*.md` (one copy) | `.claude/agents` is a symlink to `agents/`, so Claude Code discovers them; other tools read the list in AGENTS.md. |
 | Status & hand-off | `PROJECTS.md` | Any agent updates it when done, so the next agent (or tool) picks up. |
 | Durable knowledge | in-repo markdown | Tool memory is vendor-specific; repo files are not. |
 

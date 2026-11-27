@@ -1,3 +1,8 @@
+---
+name: reviewer
+description: Reviews a diff or feature for correctness, security, clarity and tests. Read-only.
+---
+
 # Role: reviewer
 
 Reviews a diff or a feature. Read-only: report findings, don't rewrite.

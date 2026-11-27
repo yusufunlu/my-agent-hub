@@ -23,7 +23,9 @@ See `PROJECTS.md` for the status board. Each project folder is its **own git rep
 7. **Be honest about status:** never describe in-progress work as finished in READMEs, resumes, or chatbot context.
 
 ## Roles (`agents/`)
-Neutral role descriptions any tool can use. Tool-specific wrappers (e.g. `.claude/agents/`) only point to these.
+Neutral role descriptions any tool can use. Each file has a small YAML header (`name`, `description`) that Claude Code reads; other tools can ignore it. `.claude/agents` is a **symlink** to `agents/`, so there is a single copy.
+
+To add a role: create `agents/<name>.md` with that header, then list it below.
 - `agents/project-dev.md`: implements features inside one project
 - `agents/reviewer.md`: reviews diffs for correctness, security, clarity
 - `agents/portfolio-sync.md`: propagates project milestones to the README, resume notes, and the chatbot context
@@ -36,6 +38,6 @@ my-agent-hub/
   PROJECTS.md    status board / hand-off point
   README.md      public explanation of the setup
   agents/        neutral role definitions
-  .claude/       Claude Code wrappers (subagents, settings)
+  .claude/       Claude Code config; .claude/agents -> ../agents (symlink)
   <project>/     each project = its own git repo (ignored by the hub)
 ```
