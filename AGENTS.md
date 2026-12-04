@@ -2,6 +2,15 @@
 
 This is the **hub** for Yusuf Unlu's projects. Any coding agent (Claude Code, OpenAI Codex, Cursor, Gemini CLI, ...) working here should read this file first. Tool-specific files such as `CLAUDE.md` only point back here.
 
+## First step in every session: sync the projects
+The hub repo contains only the coordination files. The projects themselves are separate git repos listed in **`projects.json`**. Before doing anything else, run:
+```bash
+scripts/sync-projects.sh
+```
+It clones any missing project into its folder and fast-forwards clean ones. It never touches repos with uncommitted changes or unpushed commits; it only reports them (`DIRTY`, `AHEAD`, `DIVERGED`). Read its output and mention anything that needs Yusuf's attention.
+
+To add a project: add an entry to `projects.json` (folder, repo, branch, visibility, summary), add a row to `PROJECTS.md`, and run the script. Local-only projects use `"repo": null`.
+
 ## Role of an agent started at the hub
 You are the **coordinator** (the higher agent). You know which projects exist, their status, and how they relate. You do **not** hold their details: each project has its own `AGENTS.md`.
 - For cross-project work (planning, status, keeping docs in sync), work from here.
@@ -11,7 +20,9 @@ You are the **coordinator** (the higher agent). You know which projects exist, t
 Build public evidence of senior backend skills in **Go, crypto/blockchain, and LLM/agent systems** on top of 14 years of Java/Kafka/distributed-systems experience. Keep the resume and the blog's recruiter chatbot in sync with project progress.
 
 ## Projects
-See `PROJECTS.md` for the status board. Each project folder is its **own git repository** (cloned here). The hub repo ignores them via `.gitignore`.
+- `projects.json`: machine-readable list (what to clone, and from where)
+- `PROJECTS.md`: human-readable status board (stage, next step)
+Each project folder is its **own git repository**; the hub repo ignores them via `.gitignore`.
 
 ## Shared rules (all agents, all projects)
 1. **Ask before outward-facing actions:** `git push`, creating repos, changing repo visibility, publishing, deploying, sending messages.
@@ -36,6 +47,8 @@ my-agent-hub/
   AGENTS.md      this file (source of truth)
   CLAUDE.md      imports AGENTS.md for Claude Code
   PROJECTS.md    status board / hand-off point
+  projects.json  project list for scripts/sync-projects.sh
+  scripts/       hub tooling (sync-projects.sh)
   README.md      public explanation of the setup
   agents/        neutral role definitions
   .claude/       Claude Code wrappers (.claude/agents/ point to agents/)

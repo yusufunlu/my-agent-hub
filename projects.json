@@ -1,0 +1,37 @@
+{
+  "description": "Projects managed from this hub. Each entry is its own git repo, cloned into <folder>/ next to this file. scripts/sync-projects.sh reads this list.",
+  "projects": [
+    {
+      "name": "crypto-exchange",
+      "folder": "crypto-exchange",
+      "repo": "https://github.com/yusufunlu/crypto-exchange.git",
+      "branch": "main",
+      "visibility": "public",
+      "summary": "Two-service mini crypto exchange: off-chain matching + Ethereum Sepolia settlement via Kafka (Java 21, Spring Boot 3.5, Web3j)"
+    },
+    {
+      "name": "blog",
+      "folder": "blog",
+      "repo": "https://github.com/yusufunlu/blog.git",
+      "branch": "master",
+      "visibility": "public",
+      "summary": "Gatsby blog with an AI recruiter chatbot (Cloudflare Worker -> Claude Haiku)"
+    },
+    {
+      "name": "go-tinyclient",
+      "folder": "go-tinyclient",
+      "repo": "https://github.com/yusufunlu/Go-TinyClient.git",
+      "branch": "master",
+      "visibility": "public",
+      "summary": "Small HTTP client library in Go (2021)"
+    },
+    {
+      "name": "career",
+      "folder": "career",
+      "repo": null,
+      "branch": null,
+      "visibility": "private-local",
+      "summary": "AI job-search agent (personal data). Local only, never cloned or published from here."
+    }
+  ]
+}

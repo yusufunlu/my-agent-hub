@@ -22,6 +22,13 @@ How I organize my projects so **AI coding agents**, from any vendor, can work on
 - **Project = specialist.** An agent started inside a project loads the hub rules *plus* that project's own instructions (architecture, commands, conventions). Instruction files merge from the repo root down to the working folder.
 - **Each project keeps its own git history.** The hub repo only tracks its own files; project folders are git-ignored.
 
+## Getting started
+```bash
+git clone <this repo> my-agent-hub && cd my-agent-hub
+scripts/sync-projects.sh     # clones every project listed in projects.json
+```
+Any agent started here is told (in AGENTS.md) to run the same script first.
+
 ## Agent-agnostic by design
 
 | Concern | Where it lives | Why |

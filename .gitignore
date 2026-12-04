@@ -1,6 +1,7 @@
 # Each project is its own git repo; the hub tracks only its own files.
 /*/
 !/agents/
+!/scripts/
 !/.claude/
 .claude/settings.local.json
 .env*
