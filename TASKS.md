@@ -16,10 +16,6 @@ Legend: **P0** act soon · **P1** near-term · **P2** strategic / nice-to-have
 
 ## P1 — Near-term
 
-### 6. In-progress projects live in the chatbot knowledge as if they're real
-- **Weak:** `career/knowledge.md` § 4.2 and § 4.3 (Go Stablecoin Ledger, LLM Gateway) describe planned systems. They're labeled "In progress," which honors Rule 7 — but that label is a very thin honesty veneer. A recruiter reading the chatbot can easily come away thinking these are live.
-- **Fix:** two paths: (a) **ship the code**, even minimal — the ledger's double-entry endpoint and the gateway's single-provider pass-through. Minimal real code beats detailed planning text. Or (b) tighten the language in `knowledge.md` to say "planned, not yet written" rather than "In progress" until real code lands.
-
 ### 7. Chatbot has no eval or regression harness
 - **Weak:** every edit to `knowledge.md` changes what Haiku can say. Nothing catches regressions ("did I accidentally let it offer sponsorship?", "does it still cite DRTAB scale?").
 - **Fix:** a small `blog/workers/chat/evals/` directory with a `golden.json` — 20–30 recruiter questions with expected-substring checks on the response. One `node evals/run.js` run against the live Worker URL. Doesn't need to be gated in CI, but should be in the post-knowledge-edit checklist in `agents/portfolio-sync.md`.
@@ -70,6 +66,9 @@ Rather than migrate off the old imagemin plugins (risky Gatsby upgrade), the wor
 - `blog/AGENTS.md` Commands section explains the dance (still requires `brew install jpeg-turbo nasm` once per machine)
 
 Not a true "fix" — mozjpeg is still there in `node_modules` — but a fresh clone now gets there with one command instead of four manual workarounds. Promote to a Gatsby upgrade when there's appetite for the churn.
+
+### ✅ Honest labels for the two unbuilt projects (was P1 #6) — Dec 7
+Path (b) from the original item: tightened the wording in `career/knowledge.md` so § 4.2 (Go Stablecoin Ledger) and § 4.3 (LLM Gateway) now read "planned, no code written yet" with an explicit "no repo, no code" status line, instead of "In progress". Also fixed the implications in § 6 (Skills) and § 8 (Q&A) that said he was "actively building" / "learning through the in-progress project". Section 0 instruction block got a stronger rule covering both the "planned, no code written yet" label and future "In progress" labels. Synced via `scripts/sync-knowledge.sh`; chatbot `context.js` rebaked. Path (a) — actually writing the code — remains the better fix once the projects exist.
 
 ### ✅ Resume PDF zip typo (was P1 #5) — Dec 7
 The "typo" was stale paperwork, not a real bug. All six resume PDFs (3 top-level + 3 in `career/resume/latex/`) contain `Nutley, NJ 07110, USA`; LaTeX sources all read `07110`. Three places still mentioned the obsolete `07093` and have been cleaned: `career/profile.md` contact line + Private TODOs, `career/skills-report.md` row #2.
