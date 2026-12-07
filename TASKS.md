@@ -1,0 +1,66 @@
+# TASKS.md — Open weaknesses and how to fix them
+
+Companion to `PROJECTS.md` (per-project stage board). This file lists **structural** issues across the hub and the projects — things that don't belong to a single project row. Each item: what's weak, why it matters, concrete fix.
+
+Legend: **P0** act soon · **P1** near-term · **P2** strategic / nice-to-have
+
+---
+
+## P0 — Act soon
+
+### 1. Rotate phone number exposed in old `resume.txt`
+- **Weak:** `resume.txt` (home address + phone `[REDACTED]`) was removed from blog history via `git filter-repo` and force-push on Dec 4 (commit `5d13f7a`). All 4 origin branches (`master`, `gh-pages`, `fontz`, `linkify`) are verified resume.txt-free. The only remaining exposure is **dangling blobs** that GitHub keeps for ~90 days and only purges on support request. User has ruled out the support-request path.
+- **Fix:** rotate the phone number. Assume it was scraped during the exposure window. Nothing else to do on the GitHub side.
+
+---
+
+## P1 — Near-term
+
+### 4. Blog build toolchain is fragile on Apple Silicon
+- **Weak:** fresh `npm install` dies on `mozjpeg`'s native build. Had to install `jpeg-turbo` + `nasm`, use `--ignore-scripts`, then `npm rebuild sharp pngquant-bin`, then `NODE_OPTIONS=--openssl-legacy-provider npm run deploy`. Four workarounds for a static-site build — will bite on a new machine or a CI runner.
+- **Fix:** migrate off the old imagemin plugins. Either (a) upgrade `gatsby-plugin-sharp` + `gatsby-remark-images` to current versions (newer Sharp-only path), or (b) move the site to a modern SSG (Astro, Next.js) if the Gatsby rewrite cost is justified. (a) is the small step; (b) is the strategic one.
+
+### 5. Resume PDFs have a zip typo
+- **Weak:** `profile.md` records address zip `07110`; the printed resume PDFs still show `07093`. Agents may upload the wrong-zip PDF to applications.
+- **Fix:** rebuild LaTeX: `cd career/resume/latex && tectonic -X compile Yusuf_Unlu_CV.tex` (same for `_crypto` and `_ai` variants). Verify the output zip before copying over the top-level PDFs. Add a note or TODO to `career/resume/latex/`.
+
+### 6. In-progress projects live in the chatbot knowledge as if they're real
+- **Weak:** `career/knowledge.md` § 4.2 and § 4.3 (Go Stablecoin Ledger, LLM Gateway) describe planned systems. They're labeled "In progress," which honors Rule 7 — but that label is a very thin honesty veneer. A recruiter reading the chatbot can easily come away thinking these are live.
+- **Fix:** two paths: (a) **ship the code**, even minimal — the ledger's double-entry endpoint and the gateway's single-provider pass-through. Minimal real code beats detailed planning text. Or (b) tighten the language in `knowledge.md` to say "planned, not yet written" rather than "In progress" until real code lands.
+
+### 7. Chatbot has no eval or regression harness
+- **Weak:** every edit to `knowledge.md` changes what Haiku can say. Nothing catches regressions ("did I accidentally let it offer sponsorship?", "does it still cite DRTAB scale?").
+- **Fix:** a small `blog/workers/chat/evals/` directory with a `golden.json` — 20–30 recruiter questions with expected-substring checks on the response. One `node evals/run.js` run against the live Worker URL. Doesn't need to be gated in CI, but should be in the post-knowledge-edit checklist in `agents/portfolio-sync.md`.
+
+### 8. Gmail feedback loop open
+- **Weak:** the career agent submits applications and writes `applications/submitted/<...>.md`, but nothing reads the outcome emails (rejection, interview invite, follow-up questions) back into `applications.md`. The loop is open.
+- **Fix:** a sub-step inside the `job-applier` role (or a separate `job-tracker` subagent) that runs daily: query Gmail for threads matching submitted-company sender patterns, classify, update `applications.md` status column, and drop interview-invite details into `applications/submitted/<...>.md`.
+
+---
+
+## P2 — Strategic / nice-to-have
+
+### 9. Portfolio-sync runs only when asked
+- **Weak:** status drift is detected only when someone notices — e.g. the "two-agent vs single `career` agent" drift between the Dec-4 blog post and the Dec-5 career session. The role is reactive.
+- **Fix:** a weekly scheduled run (via `claude schedule` or a cron that invokes `@portfolio-sync audit`) that diffs the public surfaces (hub `PROJECTS.md`, each project README, `blog/workers/chat/knowledge.md`) against actual repo state and flags discrepancies. Human-in-the-loop still owns edits.
+
+### 10. Crypto-exchange still has no integration tests
+- **Weak:** `PROJECTS.md` row has said "Next step: Testcontainers tests + Flyway" for weeks. A working but untested service is thin evidence of senior backend skill.
+- **Fix:** add Testcontainers for the Postgres + Kafka path (order placement → match → settlement). Flyway for schema migrations. Start with a single happy-path integration test and expand.
+
+### 11. go-tinyclient is five years old
+- **Weak:** marked "Done (older)" in `PROJECTS.md`. The code uses pre-modules-era patterns and an old Go version. Fine as 2021 evidence, weak as current Go evidence.
+- **Fix:** optional modernization pass: bump to current Go, enable modules properly, make TLS default secure, add a `context.Context` on each call. Low-value for interviews unless it's advertised; useful to have the repo not embarrassingly old.
+
+### 12. No hub-level honest-status check
+- **Weak:** Rule 7 ("be honest about status") is only a convention. A README that claims a feature is live when the code doesn't have it will not be caught by any check.
+- **Fix:** a small `scripts/check-honest-status.sh` that, for each project, runs the project's own self-report command (one Make target per repo) and diffs the status string against `PROJECTS.md`. Hard to make bulletproof; worth prototyping.
+
+---
+
+## How to use this file
+
+- Add items at the right priority tier when something new breaks or drifts.
+- When fixing an item, link the commit SHA next to the item and move it down to a "Done" log, or just delete it.
+- Keep each item one paragraph max (what's weak) + one paragraph (how to fix). If an item grows, promote it to its own design doc under `docs/`.
+- `PROJECTS.md` stays for per-project stage/next-step. `TASKS.md` stays for cross-cutting weaknesses.

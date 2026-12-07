@@ -46,7 +46,8 @@ To add a role: create `agents/<name>.md`, add a wrapper in `.claude/agents/<name
 my-agent-hub/
   AGENTS.md      this file (source of truth)
   CLAUDE.md      imports AGENTS.md for Claude Code
-  PROJECTS.md    status board / hand-off point
+  PROJECTS.md    status board / hand-off point (per-project stage)
+  TASKS.md       cross-project weaknesses + concrete fixes
   projects.json  project list for scripts/sync-projects.sh
   scripts/       hub tooling (sync-projects.sh, sync-knowledge.sh)
   README.md      public explanation of the setup

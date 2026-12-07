@@ -28,10 +28,10 @@
     {
       "name": "career",
       "folder": "career",
-      "repo": null,
-      "branch": null,
-      "visibility": "private-local",
-      "summary": "AI job-search agent (personal data). Local only, never cloned or published from here."
+      "repo": "https://github.com/yusufunlu/career.git",
+      "branch": "main",
+      "visibility": "private",
+      "summary": "AI job-search agent (personal data). Private GitHub repo — verify visibility before every push."
     }
   ]
 }
