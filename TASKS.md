@@ -8,9 +8,9 @@ Legend: **P0** act soon · **P1** near-term · **P2** strategic / nice-to-have
 
 ## P0 — Act soon
 
-### 1. Rotate phone number exposed in old `resume.txt`
-- **Weak:** `resume.txt` (home address + phone `[REDACTED]`) was removed from blog history via `git filter-repo` and force-push on Dec 4 (commit `5d13f7a`). All 4 origin branches (`master`, `gh-pages`, `fontz`, `linkify`) are verified resume.txt-free. The only remaining exposure is **dangling blobs** that GitHub keeps for ~90 days and only purges on support request. User has ruled out the support-request path.
-- **Fix:** rotate the phone number. Assume it was scraped during the exposure window. Nothing else to do on the GitHub side.
+### 1. Rotate phone number exposed in old `resume.txt` (**PARTIAL** — only the phone rotation remains)
+- **Weak:** `resume.txt` (home address + phone `[REDACTED]`) was removed from blog history via `git filter-repo` and force-push on Dec 4 (blog commit `5d13f7a`). All 4 origin branches (`master`, `gh-pages`, `fontz`, `linkify`) are verified resume.txt-free (Dec 7 check). The only remaining GitHub-side exposure is **dangling blobs** that GitHub keeps for ~90 days and only purges on support request. User has ruled out the support-request path.
+- **Fix (user action):** rotate the phone number. Assume it was scraped during the exposure window. Nothing else to do on the GitHub side.
 
 ---
 
@@ -58,9 +58,24 @@ Legend: **P0** act soon · **P1** near-term · **P2** strategic / nice-to-have
 
 ---
 
+## Done
+
+Items that were open and have been solved. Kept with commit SHAs for provenance; delete when the context is no longer useful.
+
+### ✅ Career repo backup (was P0 #2) — Dec 7, hub `88e9439`
+Career was local-only. Pushed to a **private** GitHub repo at `https://github.com/yusufunlu/career` (verified PRIVATE before pushing); `projects.json` updated with the new remote URL and `visibility: "private"`. Still a good idea to double-check visibility before every push — a flip to public would expose 42+ applications and all private biographical data.
+
+### ✅ Knowledge-base sync hook (was P0 #3) — Dec 7, blog `f721cbc`
+`blog/scripts/check-knowledge-sync.js` now runs on every pre-commit (wired via husky `package.json`). It fails the commit if `workers/chat/knowledge.md` is staged and differs from `../career/knowledge.md`, and softly passes when the sibling isn't present (so blog can still be cloned standalone). Bypass with `KNOWLEDGE_SYNC_ALLOW_DRIFT=1` for intentional drift.
+
+### ✅ PII history purge, server-side (part of P0 #1) — Dec 4, blog `5d13f7a`
+`git filter-repo --invert-paths --path workers/chat/resume.txt --force` + force-push to `master`. All 4 origin branches verified clean (Dec 7). What remains of P0 #1 — the phone rotation — still sits in the P0 section above as "PARTIAL".
+
+---
+
 ## How to use this file
 
 - Add items at the right priority tier when something new breaks or drifts.
-- When fixing an item, link the commit SHA next to the item and move it down to a "Done" log, or just delete it.
+- When an item is fixed, move it to the **Done** section with the commit SHA and a one-line note. Delete it later when the context no longer matters.
 - Keep each item one paragraph max (what's weak) + one paragraph (how to fix). If an item grows, promote it to its own design doc under `docs/`.
 - `PROJECTS.md` stays for per-project stage/next-step. `TASKS.md` stays for cross-cutting weaknesses.
