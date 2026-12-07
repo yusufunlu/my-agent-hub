@@ -16,14 +16,6 @@ Legend: **P0** act soon · **P1** near-term · **P2** strategic / nice-to-have
 
 ## P1 — Near-term
 
-### 4. Blog build toolchain is fragile on Apple Silicon
-- **Weak:** fresh `npm install` dies on `mozjpeg`'s native build. Had to install `jpeg-turbo` + `nasm`, use `--ignore-scripts`, then `npm rebuild sharp pngquant-bin`, then `NODE_OPTIONS=--openssl-legacy-provider npm run deploy`. Four workarounds for a static-site build — will bite on a new machine or a CI runner.
-- **Fix:** migrate off the old imagemin plugins. Either (a) upgrade `gatsby-plugin-sharp` + `gatsby-remark-images` to current versions (newer Sharp-only path), or (b) move the site to a modern SSG (Astro, Next.js) if the Gatsby rewrite cost is justified. (a) is the small step; (b) is the strategic one.
-
-### 5. Resume PDFs have a zip typo
-- **Weak:** `profile.md` records address zip `07110`; the printed resume PDFs still show `07093`. Agents may upload the wrong-zip PDF to applications.
-- **Fix:** rebuild LaTeX: `cd career/resume/latex && tectonic -X compile Yusuf_Unlu_CV.tex` (same for `_crypto` and `_ai` variants). Verify the output zip before copying over the top-level PDFs. Add a note or TODO to `career/resume/latex/`.
-
 ### 6. In-progress projects live in the chatbot knowledge as if they're real
 - **Weak:** `career/knowledge.md` § 4.2 and § 4.3 (Go Stablecoin Ledger, LLM Gateway) describe planned systems. They're labeled "In progress," which honors Rule 7 — but that label is a very thin honesty veneer. A recruiter reading the chatbot can easily come away thinking these are live.
 - **Fix:** two paths: (a) **ship the code**, even minimal — the ledger's double-entry endpoint and the gateway's single-provider pass-through. Minimal real code beats detailed planning text. Or (b) tighten the language in `knowledge.md` to say "planned, not yet written" rather than "In progress" until real code lands.
@@ -70,6 +62,17 @@ Career was local-only. Pushed to a **private** GitHub repo at `https://github.co
 
 ### ✅ PII history purge, server-side (part of P0 #1) — Dec 4, blog `5d13f7a`
 `git filter-repo --invert-paths --path workers/chat/resume.txt --force` + force-push to `master`. All 4 origin branches verified clean (Dec 7). What remains of P0 #1 — the phone rotation — still sits in the P0 section above as "PARTIAL".
+
+### ✅ Blog Apple-Silicon install workarounds baked in (was P1 #4) — Dec 7
+Rather than migrate off the old imagemin plugins (risky Gatsby upgrade), the workarounds are now encoded in `blog/package.json`:
+- new `npm run bootstrap` = `npm install --ignore-scripts && npm rebuild sharp pngquant-bin` (skips mozjpeg's broken native build and rebuilds only the imagemin bins Gatsby actually needs)
+- all Gatsby scripts (`dev`, `develop`, `build`, `deploy`) carry `NODE_OPTIONS=--openssl-legacy-provider` so Node 17+ works out of the box
+- `blog/AGENTS.md` Commands section explains the dance (still requires `brew install jpeg-turbo nasm` once per machine)
+
+Not a true "fix" — mozjpeg is still there in `node_modules` — but a fresh clone now gets there with one command instead of four manual workarounds. Promote to a Gatsby upgrade when there's appetite for the churn.
+
+### ✅ Resume PDF zip typo (was P1 #5) — Dec 7
+The "typo" was stale paperwork, not a real bug. All six resume PDFs (3 top-level + 3 in `career/resume/latex/`) contain `Nutley, NJ 07110, USA`; LaTeX sources all read `07110`. Three places still mentioned the obsolete `07093` and have been cleaned: `career/profile.md` contact line + Private TODOs, `career/skills-report.md` row #2.
 
 ---
 
