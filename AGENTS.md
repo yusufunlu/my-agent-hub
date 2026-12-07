@@ -48,7 +48,7 @@ my-agent-hub/
   CLAUDE.md      imports AGENTS.md for Claude Code
   PROJECTS.md    status board / hand-off point
   projects.json  project list for scripts/sync-projects.sh
-  scripts/       hub tooling (sync-projects.sh)
+  scripts/       hub tooling (sync-projects.sh, sync-knowledge.sh)
   README.md      public explanation of the setup
   agents/        neutral role definitions
   .claude/       Claude Code wrappers (.claude/agents/ point to agents/)
