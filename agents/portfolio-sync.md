@@ -28,7 +28,8 @@ Cloudflare Worker serving the chatbot
 
 After editing `career/knowledge.md`:
 1. Run `scripts/sync-knowledge.sh` from the hub root. It copies the file to blog and rebuilds `context.js` in one step. Does not deploy.
-2. Commit both repos (career: the edit; blog: the synced copy + rebuilt `context.js`).
-3. Ask Yusuf before `wrangler deploy` (Worker) and `npm run deploy` (gh-pages).
+2. In `blog/`, run `npm run eval` (regression harness in `workers/chat/evals/`). Needs `ANTHROPIC_API_KEY` exported. Fails on any honest-status, privacy, or fact-anchor regression. If a case fails legitimately — e.g. you intentionally changed something the eval asserted — update the case in `golden.json` and re-run.
+3. Commit both repos (career: the edit; blog: the synced copy + rebuilt `context.js`).
+4. Ask Yusuf before `wrangler deploy` (Worker) and `npm run deploy` (gh-pages).
 
 Never edit `blog/workers/chat/knowledge.md` directly — it's derived. If someone did, pull the drift back into `career/knowledge.md` first, then run `scripts/sync-knowledge.sh`.

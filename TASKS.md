@@ -16,10 +16,6 @@ Legend: **P0** act soon · **P1** near-term · **P2** strategic / nice-to-have
 
 ## P1 — Near-term
 
-### 7. Chatbot has no eval or regression harness
-- **Weak:** every edit to `knowledge.md` changes what Haiku can say. Nothing catches regressions ("did I accidentally let it offer sponsorship?", "does it still cite DRTAB scale?").
-- **Fix:** a small `blog/workers/chat/evals/` directory with a `golden.json` — 20–30 recruiter questions with expected-substring checks on the response. One `node evals/run.js` run against the live Worker URL. Doesn't need to be gated in CI, but should be in the post-knowledge-edit checklist in `agents/portfolio-sync.md`.
-
 ### 8. Gmail feedback loop open
 - **Weak:** the career agent submits applications and writes `applications/submitted/<...>.md`, but nothing reads the outcome emails (rejection, interview invite, follow-up questions) back into `applications.md`. The loop is open.
 - **Fix:** a sub-step inside the `job-applier` role (or a separate `job-tracker` subagent) that runs daily: query Gmail for threads matching submitted-company sender patterns, classify, update `applications.md` status column, and drop interview-invite details into `applications/submitted/<...>.md`.
@@ -69,6 +65,11 @@ Not a true "fix" — mozjpeg is still there in `node_modules` — but a fresh cl
 
 ### ✅ Honest labels for the two unbuilt projects (was P1 #6) — Dec 7
 Path (b) from the original item: tightened the wording in `career/knowledge.md` so § 4.2 (Go Stablecoin Ledger) and § 4.3 (LLM Gateway) now read "planned, no code written yet" with an explicit "no repo, no code" status line, instead of "In progress". Also fixed the implications in § 6 (Skills) and § 8 (Q&A) that said he was "actively building" / "learning through the in-progress project". Section 0 instruction block got a stronger rule covering both the "planned, no code written yet" label and future "In progress" labels. Synced via `scripts/sync-knowledge.sh`; chatbot `context.js` rebaked. Path (a) — actually writing the code — remains the better fix once the projects exist.
+
+### ✅ Chatbot regression harness (was P1 #7) — Dec 7
+New `blog/workers/chat/evals/` directory with 20 golden cases (`golden.json`) and an ESM runner (`run.mjs`). Each case asserts `must_contain_any` / `must_not_contain` substrings over N answers (default 2 runs). Loads the same `KNOWLEDGE` + `POSTS` the Worker ships (from `../src/context.js`) and rebuilds the Worker's system prompt locally, so the test matches what gets deployed without burning the public daily cap. `npm run eval` wired in. `agents/portfolio-sync.md` pipeline now runs it between sync and deploy. Needs `ANTHROPIC_API_KEY` exported; costs ~$0.03–0.05 per full run on Haiku.
+
+Current case ids: scale-drtab, current-role, sponsorship, salary, home-address, phone, crypto-experience, go-skill-honest, llm-experience-honest, stablecoin-ledger-planned, llm-gateway-planned, remote-preference, start-date, eeo-withheld, veteran-withheld, coding-language, years-java, education, chatbot-project, out-of-scope.
 
 ### ✅ Resume PDF zip typo (was P1 #5) — Dec 7
 The "typo" was stale paperwork, not a real bug. All six resume PDFs (3 top-level + 3 in `career/resume/latex/`) contain `Nutley, NJ 07110, USA`; LaTeX sources all read `07110`. Three places still mentioned the obsolete `07093` and have been cleaned: `career/profile.md` contact line + Private TODOs, `career/skills-report.md` row #2.
